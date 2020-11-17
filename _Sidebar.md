@@ -11,5 +11,4 @@
   * [Github Repos](github)
   * [Environments](environments)
   * Misc Notes
-    * [CF CLI V7 Migration for CATs](CLI-V7-CATs-Failures)
     * [Temporary Major Stemcell Bump Release Workflow](Temporary-Major-Stemcell-Bump-Release-Workflow)
