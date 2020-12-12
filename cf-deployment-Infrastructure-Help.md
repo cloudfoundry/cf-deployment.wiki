@@ -16,6 +16,7 @@ NOTE: this may turn stale very quickly.
 1. Use the pipeline job to destroy the environment. Specifically, from the `stable` tab of the [infrastructure pipeline](https://release-integration.ci.cf-app.com/teams/main/pipelines/infrastructure?group=stable%2Fbellatrix) run the `destroy-infrastructure-stable` job. This will automatically trigger `remove-claimed-lock-stable` if successful.
 1. bbl up the environment. Specifically, run `add-claimed-lock-stable` which will auto-trigger the `setup-infrastructure-stable` job on success.
 1. Update DNS for the new DNS zone that is included in the bbl output.
+(as an example, the steps for Bellatrix are below. Hermione is on AWS so for that env, one way to find the set of 4 NS records is to search the bbl-state for "awsdns")
    - select the Bellatrix project in GCP
    - select bellatrix-stable-zone
    - make note of the data for the NS record (eg ns-cloud-a1.googledomains.com. ns-cloud-a2.googledomains.com. ns-cloud-a3.googledomains.com. ns-cloud-a4.googledomains.com.)
