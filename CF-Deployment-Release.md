@@ -20,7 +20,7 @@ RelInt publishes a new release (with a release note) every other week, assuming 
 After completing these steps, you will have the following:
 
 1. A published release note with version #.
-2. Master tagged with release version #.
+2. Main tagged with release version #.
 
 > :point_right: Please ensure you have full access to CF-Deployment [repository](https://github.com/cloudfoundry/cf-deployment/). If not, please check with the team anchor.
 
@@ -42,7 +42,7 @@ In this step we will check if we have new changes to release.
 
 ## Step 2
 
-1. Goto [compare master to release](https://github.com/cloudfoundry/cf-deployment/compare/master...release-candidate) view. The goal is to review the new commits in release-candidate that will be merged into `master`.
+1. Goto [compare main to release](https://github.com/cloudfoundry/cf-deployment/compare/main...release-candidate) view. The goal is to review the new commits in release-candidate that will be merged into `main`.
 
 Look for PRs that change `cf-deployment.yml` and ops files changes.
 
@@ -54,7 +54,7 @@ Look for PRs that change `cf-deployment.yml` and ops files changes.
 > :warning: Step 2.1 is to only view the differences and not actually create a PR in GitHub. Our jobs will automatically do the merge and tagging.
 
 ## Step 3
-In this step, we will decide on the type of version change.  More details on what we consider major, minor and patch changes are [here](https://github.com/cloudfoundry/cf-deployment/blob/master/texts/versioning.md).
+In this step, we will decide on the type of version change.  More details on what we consider major, minor and patch changes are [here](https://github.com/cloudfoundry/cf-deployment/blob/main/texts/versioning.md).
 
 > ### Special note on versioning
 > Please read [semantic versioning](https://semver.org) if you're aren't familiar with semantic versioning. A semantic version includes 3 parts - major.minor.patch e.g. 2.1.0. If the new changes **aren't** compatible with previous versions, then we bump the major version e.g. 2.1.0 => 3.0.0. If the new changes **are** compatible with the previous versions, then we bump the minor version only e.g. 2.1.0 => 2.2.0. We don't usually bump patch versions.
