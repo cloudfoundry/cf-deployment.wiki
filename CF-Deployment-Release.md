@@ -113,7 +113,7 @@ In this step, we will finally publish the release note.
 2. Copy the version from Step 4 into **Tag version** and **Tag release**.
 3. Finally, click on the **Publish Release** button.
 
-4. Post a notice in `#cf-deployment, #release-integration` in Cloudfoundry slack workspace and `#cf-relint, cf-deployment and #cf-eng` in Pivotal slack workspace. Use the message below to get started and feel free to use emojis!!
+4. Post a notice in `#cf-deployment` in the Cloudfoundry slack workspace. Use the message below to get started and feel free to use emojis!!
    ``` 
      CF-Deployment vX has been released.
      Please refer to the release notes for breaking changes: https://github.com/cloudfoundry/cf- 
