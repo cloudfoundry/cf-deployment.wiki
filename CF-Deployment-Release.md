@@ -108,7 +108,7 @@ If there are no breaking changes, then
 In this step, we will finally publish the release note.
 
 1. Goto [releases section](https://github.com/cloudfoundry/cf-deployment/releases) of the CF-Deployment repo. You should see your draft release note that was created in Step 1.
-2. Copy the version from Step 4 into **Tag version** and **Tag release**.
+2. Copy the version from Step 4 into **Tag version** and **Tag release**, prefixed with a `v` in both cases.
 3. Finally, click on the **Publish Release** button.
 
 4. Post a notice in `#cf-deployment` in the Cloudfoundry slack workspace. Use the message below to get started and feel free to use emojis!!
