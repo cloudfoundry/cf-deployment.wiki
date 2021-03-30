@@ -28,8 +28,8 @@ After completing these steps, you will have the following:
 In this step we will check if we have new changes to release.
 
 1. Goto CF-Deployment [releases repo](https://github.com/cloudfoundry/cf-deployment/releases) and click on **Draft New Release**.
-2. In a separate tab, goto CF-Deployment [concourse pipeline](https://release-integration.ci.cf-app.com/teams/main/pipelines/cf-deployment) and search for `release-notes-template` job and then click on the green tile (also called `job`).
-2. Click on `generate-cf-deployment-release-notes-template` tile (also called `task`), which should expand and print out a release note template. See screen shot below.
+2. In a separate tab, goto the `release-notes-template` job in the CF-Deployment [concourse pipeline](https://release-integration.ci.cf-app.com/teams/main/pipelines/cf-deployment/jobs/release-notes-template/builds/latest).
+2. Click on `generate-cf-deployment-release-notes-template` tile (also called `task`), which should expand and print out a release note template. See screenshot below.
 3. Select and copy everything from line that starts with `## Notices` to the bottom of the screen into the **Description** field of the release form that we opened in the first step. We will make edits to the description field through the guide.
 4. Leave the **Tag version** and **Release Title** fields empty. We will fill them in the last step. Click on **Save Draft** (and NOT **Publish release**. we will publish in the last step).
 
