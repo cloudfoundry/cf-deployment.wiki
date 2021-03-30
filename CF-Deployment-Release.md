@@ -87,10 +87,9 @@ In this step we will assign a new version # to the release.
 ### Major Release
 If there are breaking changes, then,
 
-1. Goto [CF-D concourse task](https://release-integration.ci.cf-app.com/teams/main/pipelines/cf-deployment).
-2. Search and click on the job `ship-it-major`.
-3. Click on **+** on the top right and watch the build execute.
-4. Once successfully completed, note down the version # it prints out e.g. 7.0.0 (see screen shot below).
+1. Goto [CF-D concourse task](https://release-integration.ci.cf-app.com/teams/main/pipelines/cf-deployment/jobs/ship-it-major/builds/latest).
+1. Click on **+** on the top right and watch the build execute.
+1. Once successfully completed, note down the version # it prints out e.g. 7.0.0 (see screen shot below).
 
 > :warning: Major and minor release are mutually exclusive. So if you have completed a major version release, then ignore the `Minor Release` section below.
 
@@ -101,10 +100,9 @@ If there are breaking changes, then,
 ### Minor Release
 If there are no breaking changes, then
 
-1. Goto [CF-D concourse task](https://release-integration.ci.cf-app.com/teams/main/pipelines/cf-deployment).
-2. Search and click on the job `ship-it-minor`.
-3. Click on **+** on the top right and watch the build execute.
-4. Once successfully completed, note down the version # it prints out e.g. 6.8.0.
+1. Goto [CF-D concourse task](https://release-integration.ci.cf-app.com/teams/main/pipelines/cf-deployment/jobs/ship-it-minor/builds/latest).
+1. Click on **+** on the top right and watch the build execute.
+1. Once successfully completed, note down the version # it prints out e.g. 6.8.0.
 
 ## Step 5
 In this step, we will finally publish the release note.
