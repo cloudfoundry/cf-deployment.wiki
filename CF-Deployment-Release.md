@@ -1,6 +1,3 @@
-# Before you begin
-As a PM, you should have already completed acceptance on delivered stories from the backlog. If you haven't, pause and go to [Acceptance Testing](), else continue. 
-
 # Brief
 The goal of this guide is to help you create a new CF-Depolyment public release. Please free to suggest changes based on your experience with the guide.
 
@@ -8,12 +5,12 @@ The goal of this guide is to help you create a new CF-Depolyment public release.
 **CF-Deployment** contains a canonical BOSH deployment manifest for deploying the Cloud Foundry Application Runtime by relying individual component releases. More info here [CF-Deployment Repo](https://github.com/cloudfoundry/cf-deployment).
 
 # Release Process
-Component teams (aka feature teams) make changes to either the main manifest file or feature manifest files (also called **ops file**). Component teams submit PRs, which are reviewed by RelInt team. Once the changes are merged, it is run through [CF-D pipeline](https://release-integration.ci.cf-app.com/teams/main/pipelines/cf-deployment). Once they are successful, they become eligible for a release.
+Component teams (aka feature teams) make changes to either the main manifest file or feature manifest files (also called **ops file**). Component teams submit PRs, which are reviewed by CF-D Approvers. Once the changes are merged, it is run through [CF-D pipeline](https://release-integration.ci.cf-app.com/teams/main/pipelines/cf-deployment). Once they are successful, they become eligible for a release.
 
 > :bulb: Each change is pushed to top of the release-candidate branch
 
 ## Release cadence
-RelInt publishes a new release (with a release note) every other week, assuming there are new changes for a release.
+Releases are currently published on a best-effort cadence.
 
 ## Overview
 
@@ -78,12 +75,6 @@ Listed below are scenarios that are considered as a breaking change. Review each
 ## Step 4
 In this step we will assign a new version # to the release.
 
-### Verify the release using pm acceptance
-
-`relint-envs/environments/pm/acceptance`
-
-`cf api --skip-ssl-validation https://api.relint-acceptance.cf-app.com`
-
 ### Major Release
 If there are breaking changes, then,
 
@@ -108,7 +99,7 @@ If there are no breaking changes, then
 In this step, we will finally publish the release note.
 
 1. Goto [releases section](https://github.com/cloudfoundry/cf-deployment/releases) of the CF-Deployment repo. You should see your draft release note that was created in Step 1.
-2. Copy the version from Step 4 into **Tag version** and **Tag release**, prefixed with a `v` in both cases.
+2. Select the version from Step 4 in the **Choose a tag** dropdown, and enter that version into **Release title**, prefixed with a `v` in both cases.
 3. Finally, click on the **Publish Release** button.
 
 4. Post a notice in `#cf-deployment` in the Cloudfoundry slack workspace. Use the message below to get started and feel free to use emojis!!
