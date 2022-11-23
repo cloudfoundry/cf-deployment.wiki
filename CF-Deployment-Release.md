@@ -32,11 +32,6 @@ In this step we will check if we have new changes to release.
 
 > :bulb: The task `release-notes-template` looks at the commit history and prints out a markdown version all the changes that made it through to release-candidate e.g. new ops files or updated ops files, stemcell bumps etc. Nice, huh!
 
-<kbd>
-[[relint-rel-note-task-details.png]]
-</kbd>
-
-
 ## Step 2
 
 1. Goto [compare main to release](https://github.com/cloudfoundry/cf-deployment/compare/main...release-candidate) view. The goal is to review the new commits in release-candidate that will be merged into `main`.
@@ -71,7 +66,6 @@ Listed below are scenarios that are considered as a breaking change. Review each
 | Have one or more breaking changes       |  Increments major version e.g.`<major+1>.0.0`  | Follow **Major Release** section in Step 4                            |
 | do not have breaking changes    | Increments minor version e.g.`<major>.<minor+1>.0`           | Follow **Minor Release** section in Step 4                    |
 
-
 ## Step 4
 In this step we will assign a new version # to the release.
 
@@ -83,10 +77,6 @@ If there are breaking changes, then,
 1. Once successfully completed, note down the version # it prints out e.g. 7.0.0 (see screen shot below).
 
 > :warning: Major and minor release are mutually exclusive. So if you have completed a major version release, then ignore the `Minor Release` section below.
-
-<kbd>
-[[ship-it-minor-sc.png]]
-</kbd>
 
 ### Minor Release
 If there are no breaking changes, then
@@ -102,11 +92,11 @@ In this step, we will finally publish the release note.
 2. Select the version from Step 4 in the **Choose a tag** dropdown, and enter that version into **Release title**, prefixed with a `v` in both cases.
 3. Finally, click on the **Publish Release** button.
 
-4. Post a notice in `#cf-deployment` in the Cloudfoundry slack workspace. Use the message below to get started and feel free to use emojis!!
+4. Post a notice in `#cf-deployment` in the Cloud Foundry Slack workspace. Use the message below to get started and feel free to use emojis!!
    ``` 
      CF-Deployment vX has been released.
-     Please refer to the release notes for breaking changes: https://github.com/cloudfoundry/cf- 
-     deployment/releases/tag/vX.0.0
+     Please refer to the release notes for breaking changes:
+     https://github.com/cloudfoundry/cf-deployment/releases/tag/vX.0.0
    ```
 
 
@@ -117,7 +107,7 @@ Congrats on your release! Go get a cronut with caramel topping!!!
 
 * [CF Tracker](https://www.pivotaltracker.com/n/projects/1382120)
 * [CF-Deployment Repo](https://github.com/cloudfoundry/cf-deployment)
-* [CF-D concourse](https://app-runtime-deployments.ci.cloudfoundry.org/teams/main/pipelines/cf-deployment)
+* [CF-D Concourse](https://app-runtime-deployments.ci.cloudfoundry.org/teams/main/pipelines/cf-deployment)
 * [Semantic Version](https://semver.org)
 
  
