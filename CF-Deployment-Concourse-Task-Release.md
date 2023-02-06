@@ -23,8 +23,8 @@ After completing these steps, you will have the following:
 > If any of the concourse tasks have breaking changes, as in it will require users of concourse tasks to re-configure their existing CI pipelines, then make this a major release.
 
 1. Choose the type of semver bump
-   1. For a minor version, navigate to the [minor release concourse job](https://release-integration.ci.cf-app.com/teams/main/pipelines/cf-deployment-concourse-tasks/jobs/ship-it-minor). 
-   1. For a major version, navigate to the [major release concourse job](https://release-integration.ci.cf-app.com/teams/main/pipelines/cf-deployment-concourse-tasks/jobs/ship-it-major).
+   1. For a minor version, navigate to the [minor release concourse job](https://concourse.wg-ard.ci.cloudfoundry.org/teams/main/pipelines/cf-deployment-concourse-tasks/jobs/ship-it-minor). 
+   1. For a major version, navigate to the [major release concourse job](https://concourse.wg-ard.ci.cloudfoundry.org/teams/main/pipelines/cf-deployment-concourse-tasks/jobs/ship-it-major).
 1. Trigger a new build, which can take 5+ minutes. (Now is a good time to start compiling release notes.) Once completed, the job will create a new version tag.
 1. Navigate to `cf-decota` [releases section](https://github.com/cloudfoundry/cf-deployment-concourse-tasks/releases/) and click "Edit" on the Draft release.
 1. Browse the relevant set of commits and update the release notes appropriately.
@@ -33,7 +33,7 @@ After completing these steps, you will have the following:
 # Resources used in this guide
 * [CF Tracker](https://www.pivotaltracker.com/n/projects/1382120)
 * [`cf-decota` Repo](https://github.com/cloudfoundry/cf-deployment-concourse-tasks)
-* [`cf-decota` concourse](https://release-integration.ci.cf-app.com/teams/main/pipelines/build-docker-images)
+* [`cf-decota` concourse](https://concourse.wg-ard.ci.cloudfoundry.org/teams/main/pipelines/build-docker-images)
 
 
 
