@@ -5,7 +5,7 @@ The goal of this guide is to help you create a new CF-Depolyment public release.
 **CF-Deployment** contains a canonical BOSH deployment manifest for deploying the Cloud Foundry Application Runtime by relying individual component releases. More info here [CF-Deployment Repo](https://github.com/cloudfoundry/cf-deployment).
 
 # Release Process
-Component teams (aka feature teams) make changes to either the main manifest file or feature manifest files (also called **ops file**). Component teams submit PRs, which are reviewed by CF-D Approvers. Once the changes are merged, it is run through [CF-D pipeline](https://app-runtime-deployments.ci.cloudfoundry.org/teams/main/pipelines/cf-deployment). Once they are successful, they become eligible for a release.
+Component teams (aka feature teams) make changes to either the main manifest file or feature manifest files (also called **ops file**). Component teams submit PRs, which are reviewed by CF-D Approvers. Once the changes are merged, it is run through [CF-D pipeline](https://concourse.wg-ard.ci.cloudfoundry.org/teams/main/pipelines/cf-deployment). Once they are successful, they become eligible for a release.
 
 > :bulb: Each change is pushed to top of the release-candidate branch
 
@@ -25,7 +25,7 @@ After completing these steps, you will have the following:
 In this step we will check if we have new changes to release.
 
 1. Goto CF-Deployment [releases repo](https://github.com/cloudfoundry/cf-deployment/releases) and click on **Draft New Release**.
-2. In a separate tab, goto the `release-notes-template` job in the CF-Deployment [concourse pipeline](https://app-runtime-deployments.ci.cloudfoundry.org/teams/main/pipelines/cf-deployment/jobs/release-notes-template/builds/latest).
+2. In a separate tab, goto the `release-notes-template` job in the CF-Deployment [concourse pipeline](https://concourse.wg-ard.ci.cloudfoundry.org/teams/main/pipelines/cf-deployment/jobs/release-notes-template/builds/latest).
 2. Click on `generate-cf-deployment-release-notes-template` tile (also called `task`), which should expand and print out a release note template. See screenshot below.
 3. Select and copy everything from line that starts with `## Notices` to the bottom of the screen into the **Description** field of the release form that we opened in the first step. We will make edits to the description field through the guide.
 4. Leave the **Tag version** and **Release Title** fields empty. We will fill them in the last step. Click on **Save Draft** (and NOT **Publish release**. we will publish in the last step).
@@ -72,7 +72,7 @@ In this step we will assign a new version # to the release.
 ### Major Release
 If there are breaking changes, then,
 
-1. Goto [CF-D concourse task](https://app-runtime-deployments.ci.cloudfoundry.org/teams/main/pipelines/cf-deployment/jobs/ship-it-major/builds/latest).
+1. Goto [CF-D concourse task](https://concourse.wg-ard.ci.cloudfoundry.org/teams/main/pipelines/cf-deployment/jobs/ship-it-major/builds/latest).
 1. Click on **+** on the top right and watch the build execute.
 1. Once successfully completed, note down the version # it prints out e.g. 7.0.0 (see screen shot below).
 
@@ -81,7 +81,7 @@ If there are breaking changes, then,
 ### Minor Release
 If there are no breaking changes, then
 
-1. Goto [CF-D concourse task](https://app-runtime-deployments.ci.cloudfoundry.org/teams/main/pipelines/cf-deployment/jobs/ship-it-minor/builds/latest).
+1. Goto [CF-D concourse task](https://concourse.wg-ard.ci.cloudfoundry.org/teams/main/pipelines/cf-deployment/jobs/ship-it-minor/builds/latest).
 1. Click on **+** on the top right and watch the build execute.
 1. Once successfully completed, note down the version # it prints out e.g. 6.8.0.
 
@@ -107,7 +107,7 @@ Congrats on your release! Go get a cronut with caramel topping!!!
 
 * [CF Tracker](https://www.pivotaltracker.com/n/projects/1382120)
 * [CF-Deployment Repo](https://github.com/cloudfoundry/cf-deployment)
-* [CF-D Concourse](https://app-runtime-deployments.ci.cloudfoundry.org/teams/main/pipelines/cf-deployment)
+* [CF-D Concourse](https://concourse.wg-ard.ci.cloudfoundry.org/teams/main/pipelines/cf-deployment)
 * [Semantic Version](https://semver.org)
 
  
