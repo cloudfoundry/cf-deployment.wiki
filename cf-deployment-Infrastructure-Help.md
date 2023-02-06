@@ -13,7 +13,7 @@ NOTE: this may turn stale very quickly.
 
 (using destroying and recreating the stable CATS environment as an example)
 
-1. Use the pipeline job to destroy the environment. Specifically, from the `stable` tab of the [infrastructure pipeline](https://release-integration.ci.cf-app.com/teams/main/pipelines/infrastructure?group=stable%2Fbellatrix) run the `destroy-infrastructure-stable` job. This will automatically trigger `remove-claimed-lock-stable` if successful.
+1. Use the pipeline job to destroy the environment. Specifically, from the `stable` tab of the [infrastructure pipeline](https://concourse.wg-ard.ci.cloudfoundry.org/teams/main/pipelines/infrastructure?group=stable%2Fbellatrix) run the `destroy-infrastructure-stable` job. This will automatically trigger `remove-claimed-lock-stable` if successful.
 1. bbl up the environment. Specifically, run `add-claimed-lock-stable` which will auto-trigger the `setup-infrastructure-stable` job on success.
 1. Update DNS for the new DNS zone that is included in the bbl output.
 (as an example, the steps for Bellatrix are below. Hermione is on AWS so for that env, one way to find the set of 4 NS records is to search the bbl-state for "awsdns")
@@ -23,7 +23,7 @@ NOTE: this may turn stale very quickly.
    - head to the AWS shared DNS account (in lastpass, username `shared-dns-account`)
      - [here's the link to route53 hosted zone cf-app.com](https://console.aws.amazon.com/route53/v2/hostedzones#ListRecordSets/Z1OE08QT9BJFFU)
     - select the Bellatrix record, click Edit and paste-in the NS data (usually just changing the letter to one of [abcd]
-1. [only necessary for stable because it doesn't deploy itself as part of the standard process] Redeploy using the pipeline job in [cf-deployment's Stable group](https://release-integration.ci.cf-app.com/teams/main/pipelines/cf-deployment?group=st): `stable-acquire-pool` which will in turn trigger the stable-deploy.
+1. [only necessary for stable because it doesn't deploy itself as part of the standard process] Redeploy using the pipeline job in [cf-deployment's Stable group](https://concourse.wg-ard.ci.cloudfoundry.org/teams/main/pipelines/cf-deployment?group=st): `stable-acquire-pool` which will in turn trigger the stable-deploy.
 
 
 
@@ -52,11 +52,11 @@ The way to set this up or read them will be:
 ### Example: Maxime with a standard bosh director in one az
 In the relint-env Maxime, we provide a deploy script to handle this case: https://github.com/cloudfoundry/relint-envs/blob/master/environments/dev/maxime/deploy .
 
-Before this running this script, you'll need to ensure your load balancers are created and certificates provided. For this, we provide an infrastructure job at: https://release-integration.ci.cf-app.com/teams/main/pipelines/infrastructure?group=dev .
+Before this running this script, you'll need to ensure your load balancers are created and certificates provided. For this, we provide an infrastructure job at: https://concourse.wg-ard.ci.cloudfoundry.org/teams/main/pipelines/infrastructure?group=dev .
 
 So the full workflow looks like:
 1. Create the expected load balancer certs in credhub if they do not already exist (or are expired) according to the [Certificates and Key variables section](https://github.com/cloudfoundry/relint-team/wiki/Infrastructure-Help/_edit#certificates-and-key-variables)
-1. Run the [setup-infrastructure-maxime job](https://release-integration.ci.cf-app.com/teams/main/pipelines/infrastructure/jobs/setup-infrastructure-maxime)
+1. Run the [setup-infrastructure-maxime job](https://concourse.wg-ard.ci.cloudfoundry.org/teams/main/pipelines/infrastructure/jobs/setup-infrastructure-maxime)
   * for snitch (lite) env, the IP address in the DNS entry should be for the director VM (which you can find in the bbl-state file or from VM info in the Snitch GCP project)
 1. Update the environment DNS record in the shared-dns-account on AWS (TODO: move to relint.rocks subdomain)
 1. Check out the desired version of CF-deployment in your workspace directory (TODO: dedupe the gopath one)
@@ -65,6 +65,6 @@ So the full workflow looks like:
 1. Run the script
 
 ### External Resources
-Resources not deployed by BOSH are generally codified as terraform templates. For example, the external database configuration for the upgrade/trelawney environment exists in the `bbl-config/terraform` directory so that all infrastructure provisioning happens in the [bbl up step of the infrastructure pipeline jobs](https://release-integration.ci.cf-app.com/teams/main/pipelines/infrastructure?group=upgrade%2Ftrelawney) that manage that environment.
+Resources not deployed by BOSH are generally codified as terraform templates. For example, the external database configuration for the upgrade/trelawney environment exists in the `bbl-config/terraform` directory so that all infrastructure provisioning happens in the [bbl up step of the infrastructure pipeline jobs](https://concourse.wg-ard.ci.cloudfoundry.org/teams/main/pipelines/infrastructure?group=upgrade%2Ftrelawney) that manage that environment.
 
 In general, we try to wire these resources into the rest of our CI pipelines to avoid having hard-coded references in unrelated places that have to be kept in sync with the actual infrastructure. For example, the external DB instance name is an output from the terraform templates that create it, which allows it to be consumed via a file when creating or deleting the databases used by the upgrade test.
