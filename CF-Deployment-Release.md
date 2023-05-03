@@ -75,6 +75,7 @@ If there are breaking changes, then,
 1. Goto [CF-D concourse task](https://concourse.wg-ard.ci.cloudfoundry.org/teams/main/pipelines/cf-deployment/jobs/ship-it-major/builds/latest).
 1. Click on **+** on the top right and watch the build execute.
 1. Once successfully completed, note down the version # it prints out e.g. 7.0.0 (see screen shot below).
+1. For a major release of cf-deployment, we should also cut a new major release of CATs. Use the [CATs pipeline](https://concourse.wg-ard.ci.cloudfoundry.org/teams/main/pipelines/cats) to publish a new release.
 
 > :warning: Major and minor release are mutually exclusive. So if you have completed a major version release, then ignore the `Minor Release` section below.
 
